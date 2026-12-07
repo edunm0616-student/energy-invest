@@ -160,7 +160,7 @@ export default function PerfLab({ onClose }: { onClose: () => void }) {
         getItemLayout={(_, index) => ({ length: ITEM_H, offset: ITEM_H * index, index })}
         initialNumToRender={10}
         maxToRenderPerBatch={10}
-        windowSize={10}
+        windowSize={5}
         removeClippedSubviews
         onContentSizeChange={onContentSizeChange}
         showsVerticalScrollIndicator={false}

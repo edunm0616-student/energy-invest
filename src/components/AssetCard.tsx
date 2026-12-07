@@ -2,7 +2,7 @@ import React from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { Asset } from '../data';
-import { colors, font } from '../theme';
+import { colors, font, shadow } from '../theme';
 
 function ChevronUp() {
   return (
@@ -50,6 +50,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.card,
     padding: 5,
     paddingBottom: 8,
+    ...shadow.card,
   },
   img: {
     width: 162,
