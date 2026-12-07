@@ -33,11 +33,17 @@ function ChevronUp() {
   );
 }
 
-export default function HomeScreen({ onOpenAsset }: { onOpenAsset: (a: Asset) => void }) {
+export default function HomeScreen({
+  onOpenAsset,
+  onOpenLab,
+}: {
+  onOpenAsset: (a: Asset) => void;
+  onOpenLab?: () => void;
+}) {
   return (
     <ScrollView style={styles.root} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <View style={styles.header}>
-        <Pressable hitSlop={10} style={({ pressed }) => pressed && { opacity: 0.6 }}>
+        <Pressable onPress={onOpenLab} hitSlop={10} style={({ pressed }) => pressed && { opacity: 0.6 }}>
           <GearIcon />
         </Pressable>
       </View>

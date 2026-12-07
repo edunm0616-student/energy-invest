@@ -12,12 +12,14 @@ import MockStatusBar from './src/components/MockStatusBar';
 import TabBar, { TabKey } from './src/components/TabBar';
 import HomeScreen from './src/screens/HomeScreen';
 import DetailScreen from './src/screens/DetailScreen';
+import PerfLab from './src/screens/PerfLab';
 import { Asset } from './src/data';
 import { colors, font } from './src/theme';
 
 export default function App() {
   const [tab, setTab] = useState<TabKey>('home');
   const [asset, setAsset] = useState<Asset | null>(null);
+  const [lab, setLab] = useState(false);
 
   const [loaded] = useFonts({
     Inter_400Regular,
@@ -33,23 +35,27 @@ export default function App() {
       <StatusBar style="light" hidden />
       <MockStatusBar />
       <View style={styles.body}>
-        {asset ? (
+        {lab ? (
+          <PerfLab onClose={() => setLab(false)} />
+        ) : asset ? (
           <DetailScreen asset={asset} onBack={() => setAsset(null)} />
         ) : tab === 'home' ? (
-          <HomeScreen onOpenAsset={setAsset} />
+          <HomeScreen onOpenAsset={setAsset} onOpenLab={() => setLab(true)} />
         ) : (
           <View style={styles.placeholder}>
             <Text style={styles.placeholderText}>{tab}</Text>
           </View>
         )}
       </View>
-      <TabBar
-        active={tab}
-        onChange={(t) => {
-          setTab(t);
-          setAsset(null);
-        }}
-      />
+      {!lab && (
+        <TabBar
+          active={tab}
+          onChange={(t) => {
+            setTab(t);
+            setAsset(null);
+          }}
+        />
+      )}
     </View>
   );
 }
