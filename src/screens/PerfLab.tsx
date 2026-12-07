@@ -132,7 +132,7 @@ export default function PerfLab({ onClose }: { onClose: () => void }) {
       scrollRef.current?.scrollTo?.({ y, animated: false });
     }, 16);
 
-    stopTimer.current = setTimeout(finish, 3000);
+    stopTimer.current = setTimeout(finish, 5000);
   }, [finish, running, sampleFrame]);
 
   const rows = useMemo(() => DATA, []);
@@ -198,7 +198,7 @@ export default function PerfLab({ onClose }: { onClose: () => void }) {
 
       <Pressable onPress={start} style={[styles.run, running && styles.runBusy]}>
         <Text style={styles.runText}>
-          {running ? 'Running 3s scroll…' : 'Run test'}
+          {running ? 'Running 5s scroll…' : 'Run test'}
         </Text>
       </Pressable>
 
